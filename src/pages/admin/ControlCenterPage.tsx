@@ -11,6 +11,7 @@ import {
   AlertCircle,
   Zap,
   Activity,
+  LogOut,
 } from "lucide-react";
 import {
   BarChart,
@@ -30,6 +31,7 @@ import {
   mockComplaints,
   mockCustomerBills,
 } from "../../mock-data/customer-data";
+import { useNavigate } from "react-router-dom";
 
 const ZONES = ["Zone A", "Zone B", "Zone C", "Zone D", "Zone E"];
 const COLORS = ["#0ea5e9", "#14b8a6", "#f59e0b", "#ef4444", "#8b5cf6"];
@@ -47,7 +49,7 @@ const ControlCenterPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<
     "overview" | "complaints" | "outages" | "billing"
   >("overview");
-
+  const navigate = useNavigate();
   // Prepare chart data
   const complaintsByType = mockComplaints.reduce((acc: any, complaint: any) => {
     const existing = acc.find((c: any) => c.name === complaint.complaintType);
@@ -168,6 +170,14 @@ const ControlCenterPage: React.FC = () => {
               </div>
               <p className="text-slate-400 text-sm">System Health</p>
             </div>
+            <Button
+              variant="danger"
+              onClick={() => navigate("/")}
+              className="flex items-center gap-2"
+            >
+              <LogOut className="w-4 h-4" />
+              Logout
+            </Button>
           </div>
         </div>
       </div>
